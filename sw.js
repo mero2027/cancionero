@@ -1,6 +1,6 @@
-// Cancionero: guardado en el teléfono. Versión de los archivos: 7ea2b71859
+// Cancionero: guardado en el teléfono. Versión de los archivos: a839ae557d
 const CAJA = 'cancionero-1';
-const ARCHIVOS = ["./", "app.js", "c1.txt", "c2.txt", "c3.txt", "domingo.json", "letras-1.css", "letras-2.css"];
+const ARCHIVOS = ["./", "app.js", "c1.txt", "c2.txt", "c3.txt", "domingo.json", "icono-192.png", "icono-512.png", "letras-1.css", "letras-2.css", "manifest.webmanifest"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CAJA).then(c => c.addAll(ARCHIVOS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
