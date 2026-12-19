@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancionero iglesia</title>
+<link rel="stylesheet" href="letras-1.css">
+<link rel="stylesheet" href="letras-2.css">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{ /* Hoja de acordes para atril: lista numerada en dos grupos, lista del domingo en orden, hoja a una columna (dos en tablet), tono fijo arriba y controles de tocar fijos abajo. */
+  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#131922; --muted:#5A6676; --line:#D7DDE5; --accent:#1846C8;
+  --display:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif; color-scheme:light }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#0E1218; --surface:#171D27; --ink:#EEF1F5; --muted:#98A3B3; --line:#2B3442; --accent:#93B7FF; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0E1218; --surface:#171D27; --ink:#EEF1F5; --muted:#98A3B3; --line:#2B3442; --accent:#93B7FF; color-scheme:dark }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.4;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:0 1rem;border:1.5px solid var(--accent);border-radius:.6rem;background:transparent;color:var(--accent);font-weight:700;text-decoration:none;cursor:pointer}
+.btn.lleno{background:var(--accent);color:var(--surface)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ Lista de canciones ============ -->
+<style>
+.wrap{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+.head h1{font-family:var(--display);font-weight:700;font-size:2.5rem;line-height:1;margin:0;text-transform:uppercase;letter-spacing:.01em}
+.head p{margin:.35rem 0 0;color:var(--muted);font-size:.95rem;min-height:1.4em}
+.head .off{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:.8rem 0 0;line-height:1.3;min-height:0}
+.head .off span{flex:1;min-width:11rem}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.9rem 0 0}
+.tabs a{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.9rem;padding:.2rem .5rem;border:1.5px solid var(--line);border-radius:.6rem;background:var(--surface);color:inherit;text-decoration:none;font-weight:700;text-align:center;line-height:1.1}
+.tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.tabs b{min-width:1.5rem;padding:.1rem .35rem;border-radius:1rem;background:var(--accent);color:var(--surface);font-size:.85rem}
+.tabs a[aria-current="page"] b{background:var(--surface);color:var(--accent)}
+.find{position:sticky;top:0;z-index:2;background:var(--bg);padding:.75rem 0}
+.find input{width:100%;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:.6rem;background:var(--surface);font-size:1.05rem}
+.find input::placeholder{color:var(--muted)}
+.grp h2{font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:1.4rem 0 .45rem}
+.rows{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:.7rem;overflow:hidden}
+.rows li{display:flex;align-items:stretch}
+.rows li+li{border-top:1px solid var(--line)}
+.row{flex:1;min-width:0;display:grid;grid-template-columns:1.9rem 1fr auto;gap:.7rem;align-items:center;padding:.75rem .7rem .75rem .9rem;min-height:3.3rem;text-decoration:none;color:inherit}
+.row:active{background:var(--bg)}
+.num{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right;font-size:.95rem}
+.tit{font-family:var(--display);font-weight:600;font-size:1.32rem;line-height:1.1;text-transform:uppercase;letter-spacing:.01em}
+.keys{display:flex;gap:.3rem}
+.key{font-weight:700;font-size:.85rem;color:var(--accent);border:1.5px solid currentColor;border-radius:.4rem;padding:.08rem .35rem;min-width:2.1rem;text-align:center;white-space:nowrap}
+.mas{flex:none;width:2.9rem;border:0;border-left:1px solid var(--line);background:transparent;color:var(--accent);font-size:1.5rem;font-weight:700;line-height:1;cursor:pointer}
+.mas[aria-pressed="true"]{background:var(--accent);color:var(--surface);font-size:1.15rem}
+.row.sin .tit{color:var(--muted)}
+.tit small{display:block;margin-top:.2rem;font-family:var(--body);font-weight:400;font-size:.74rem;letter-spacing:.03em;text-transform:none;color:var(--muted)}
+#grupos .sin .key{border-style:dashed;color:var(--muted)}
+.note{margin:1.5rem 0 0;padding:1rem;border:1.5px dashed var(--line);border-radius:.7rem;color:var(--muted)}
+</style>
+<div id="lista" class="wrap">
+  <header class="head">
+    <h1>Cancionero</h1>
+    <p id="cuenta"></p>
+    <p id="offline" class="off" hidden><a class="btn" id="sinInternet" target="_blank" rel="noopener">Usar sin internet</a><span>Tocá el botón una vez con internet y el cancionero queda guardado en tu teléfono.</span></p>
+    <p id="guardadoWeb" class="off" hidden></p>
+  </header>
+  <nav class="tabs" aria-label="Qué canciones ver">
+    <a id="tabTodas" href="#canciones">Todas</a>
+    <a id="tabDom" href="#domingo">Lista del domingo <b id="nDom" hidden></b></a>
+  </nav>
+  <section id="todas" aria-label="Todas las canciones">
+    <div class="find">
+      <input id="buscar" type="search" inputmode="search" autocomplete="off" placeholder="Buscar por título o por letra" aria-label="Buscar una canción por título o por letra">
+    </div>
+    <div id="grupos"></div>
+    <p id="aviso" class="note" hidden></p>
+  </section>
+
+  <!-- ============ Lista del domingo ============ -->
+  <style>
+  .dom{padding-top:1rem}
+  .cual{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:0 0 .8rem;color:var(--muted)}
+  .cual b{font-family:var(--display);font-weight:700;font-size:1.45rem;line-height:1.05;letter-spacing:.01em;text-transform:uppercase;color:var(--ink)}
+  .rows li.drow{display:block}
+  .ord{display:flex;justify-content:flex-end;gap:.4rem;padding:0 .7rem .65rem}
+  .ord button{min-height:2.4rem;padding:0 .7rem;border:1.5px solid var(--line);border-radius:.5rem;background:var(--bg);font-size:.9rem;font-weight:700;cursor:pointer}
+  .ord button:disabled{opacity:.35;cursor:default}
+  .acc{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}
+  .cargar{margin:1.6rem 0 0;padding:1rem;border:1.5px dashed var(--line);border-radius:.7rem}
+  .cargar label{display:block;font-weight:700}
+  .cargar span{display:block;margin:.2rem 0 .6rem;color:var(--muted);font-size:.92rem;font-weight:400}
+  .cargar div{display:flex;gap:.5rem}
+  .cargar input{flex:1;min-width:0;padding:.7rem .8rem;border:1.5px solid var(--line);border-radius:.6rem;background:var(--surface)}
+  .cargar p{margin:.6rem 0 0;color:var(--muted);font-size:.92rem;min-height:1.3em}
+  </style>
+  <section id="domingo" class="dom" aria-label="Lista del domingo" hidden>
+    <p id="domCual" class="cual" hidden><b id="domNombre"></b><span id="domOtra">Cambiaste la lista en este aparato.</span><button class="chip" id="domVolver" type="button"></button></p>
+    <p id="domVacia" class="note" style="margin-top:0">Todavía no hay canciones en la lista. En «Todas», tocá el <b>+</b> de cada canción para sumarla, en el orden en que se van a tocar.</p>
+    <ol id="domRows" class="rows"></ol>
+    <div id="domAcc" class="acc">
+      <a class="btn lleno" href="#domingo-1">Empezar</a>
+      <button class="btn" id="domCompartir" type="button">Compartir la lista</button>
+      <button class="btn" id="domImprimir" type="button" hidden>Imprimir</button>
+      <button class="btn" id="domVaciar" type="button">Vaciar</button>
+    </div>
+    <form id="cargar" class="cargar">
+      <label for="codigo">¿Te pasaron una lista?
+        <span>Pegá acá el enlace o el código que te mandaron. Reemplaza la lista que tengas armada.</span></label>
+      <div><input id="codigo" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="a6s2-d7-a12">
+        <button class="btn" type="submit">Cargar</button></div>
+      <p id="domMsg" aria-live="polite"></p>
+    </form>
+  </section>
+</div>
+
+<!-- ============ Hoja de una canción ============ -->
+<style>
+.bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.4rem .5rem;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar a,.bar button{min-height:2.75rem;border-radius:.55rem;font-weight:700}
+.back{display:inline-flex;align-items:center;gap:.25rem;padding:0 .55rem;color:var(--accent);text-decoration:none;white-space:nowrap}
+.back span{font-size:1.5rem;line-height:1}
+.tono{display:flex;align-items:stretch;gap:.3rem}
+.step{min-width:2.9rem;border:0;background:var(--accent);color:var(--surface);font-size:1.05rem;cursor:pointer}
+.step:disabled{opacity:.35;cursor:default}
+.actual{display:flex;align-items:center;justify-content:center;min-width:4.3rem;padding:0 .4rem;border:1.5px solid var(--line);border-radius:.55rem;background:var(--surface);font-family:var(--display);font-weight:700;font-size:1.55rem;line-height:1;white-space:nowrap}
+.size{display:flex;gap:.3rem}
+.size button{min-width:2.6rem;border:1.5px solid var(--line);background:var(--surface);cursor:pointer}
+.size button:first-child{font-size:.85rem}
+.back em{font-style:normal}
+@media (max-width:22.4rem){.back em{display:none}.step{min-width:2.5rem}.actual{min-width:3.6rem}.size button{min-width:2.3rem}}
+#cancion{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.song{flex:1;width:100%;max-width:62rem;margin:0 auto;padding:1.1rem 1rem 4rem}
+.where{margin:0;color:var(--muted);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.st{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.02;text-transform:uppercase;margin:.15rem 0 0;text-wrap:balance}
+.estado{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin:.6rem 0 0;color:var(--muted);font-size:.95rem}
+.estado b{color:var(--ink)}
+.chip{min-height:2.2rem;padding:0 .7rem;border:1.5px solid var(--accent);border-radius:.5rem;background:transparent;color:var(--accent);font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.opc{margin:.9rem 0 0;border:1.5px solid var(--line);border-radius:.7rem;background:var(--surface)}
+.opc summary{display:flex;align-items:center;min-height:2.75rem;padding:.4rem .9rem;font-weight:700;color:var(--accent);cursor:pointer}
+.opc summary::-webkit-details-marker{display:none}
+.opc summary::after{content:"";margin-left:auto;width:.6rem;height:.6rem;border-right:2.5px solid;border-bottom:2.5px solid;transform:rotate(45deg) translate(-2px,-2px)}
+.opc[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.fila{padding:.75rem .9rem;border-top:1px solid var(--line)}
+.rotulo{display:block;margin:0 0 .45rem;color:var(--muted);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.grupo{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.grupo output{min-width:2.4rem;text-align:center;font-family:var(--display);font-weight:700;font-size:1.55rem;line-height:1}
+.cuad{min-width:2.75rem;min-height:2.75rem;border:1.5px solid var(--line);border-radius:.55rem;background:var(--bg);font-weight:700;font-size:1.1rem;cursor:pointer}
+.fila .chip{min-height:2.75rem}
+.nota2{margin:.5rem 0 0;color:var(--muted);font-size:.9rem}
+.sheet{margin-top:1.3rem;font-size:calc(1.12rem*var(--fs,1));line-height:1.25}
+@media (min-width:56rem){.sheet{columns:2;column-gap:3.5rem}}
+.stz{break-inside:avoid;padding-bottom:1.1em}
+.lab{display:flex;align-items:center;gap:.6em;margin:0 0 .3em;font-size:.7em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lab::after{content:"";flex:1;height:1px;background:var(--line)}
+.ln{display:flex;flex-wrap:wrap;align-items:flex-end;margin:0 0 .3em}
+.ln.plain{display:block}
+.w{display:inline-flex;align-items:flex-end;white-space:nowrap}
+.c{display:inline-flex;flex-direction:column}
+.c.tail{margin-left:.5em}
+.ch{min-height:1.2em;line-height:1.2;padding-right:.35em;font-weight:700;font-size:.95em;color:var(--accent);white-space:pre}
+.tx{white-space:pre}
+.tx:empty::before{content:"\00a0"}
+.ln.solo{margin-bottom:.5em}
+.ln.solo .tx{display:none}
+.ln.solo .c.tail{margin-left:1em}
+.ln.solo .w:first-child .c.tail{margin-left:0}
+.pie{position:sticky;bottom:0;z-index:3;background:var(--bg);border-top:1px solid var(--line)}
+.nav2{display:flex;align-items:center;gap:.5rem;padding:.45rem .5rem 0}
+.nav2 a{flex:none;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .8rem;border:1.5px solid var(--accent);border-radius:.55rem;color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
+.nav2 a.sig{background:var(--accent);color:var(--surface)}
+.nav2 span{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;color:var(--muted);font-size:.82rem;line-height:1.15}
+.auto{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.45rem .5rem}
+.auto div{display:flex;align-items:center;gap:.3rem}
+.auto button{display:inline-flex;align-items:center;justify-content:center;min-width:2.9rem;min-height:2.75rem;border:1.5px solid var(--line);border-radius:.55rem;background:var(--surface);font-weight:700;font-size:1.1rem;cursor:pointer}
+.auto #play,.auto #luz{color:var(--accent)}
+.auto #play[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.auto #play .i2,.auto #play.pausa .i1{display:none}
+.auto #play.pausa .i2{display:block}
+.auto #play.pausa{border-color:var(--accent)}
+.auto #luz[aria-pressed="false"]{color:var(--muted);opacity:.6}
+.auto .rot{margin-left:.4rem;color:var(--muted);font-size:.9rem}
+@media (max-width:28rem){.auto .rot{display:none}}
+@media (max-width:22.4rem){.auto button{min-width:2.5rem}.vel{min-width:3.4rem!important}}
+.vel{flex-direction:column;gap:0!important;min-width:4.3rem;color:var(--muted);font-size:.72rem;line-height:1.1}
+.vel output{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1;color:var(--ink)}
+@media (min-width:48rem){.pie{display:flex;align-items:center}.pie .auto{order:1;flex:none;gap:1.4rem}.pie .nav2{order:2;flex:1;padding:.45rem .5rem}.nav2[hidden]+.auto{flex:1}}
+.vela{position:fixed;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;opacity:.01;pointer-events:none}
+</style>
+<article id="cancion" hidden>
+  <nav class="bar" aria-label="Controles de la canción">
+    <a class="back" id="volver" href="#canciones" aria-label="Volver a la lista"><span aria-hidden="true">‹</span><em>Lista</em></a>
+    <div class="tono" role="group" aria-label="Tono">
+      <button class="step" id="bajar" type="button" aria-label="Bajar medio tono">−½</button>
+      <output class="actual" id="tono" aria-live="polite" aria-label="Tono actual"></output>
+      <button class="step" id="subir" type="button" aria-label="Subir medio tono">+½</button>
+    </div>
+    <div class="size" role="group" aria-label="Tamaño de la letra">
+      <button id="achicar" type="button" aria-label="Achicar la letra">A</button>
+      <button id="agrandar" type="button" aria-label="Agrandar la letra">A</button>
+    </div>
+  </nav>
+  <div class="song">
+    <p class="where" id="donde"></p>
+    <h1 class="st" id="titulo"></h1>
+    <div class="estado" id="versiones" hidden></div>
+    <p class="estado" id="estado"></p>
+    <details class="opc" id="opc">
+      <summary>Opciones: cejilla y Do-Re-Mi</summary>
+      <div class="fila">
+        <span class="rotulo" id="rCapo">Cejilla (guitarra)</span>
+        <div class="grupo" role="group" aria-labelledby="rCapo">
+          <button class="cuad" id="capoMenos" type="button" aria-label="Cejilla un traste menos">−</button>
+          <output id="capo" aria-live="polite" aria-label="Traste de la cejilla">0</output>
+          <button class="cuad" id="capoMas" type="button" aria-label="Cejilla un traste más">+</button>
+          <button class="chip" id="capoSug" type="button">Sugerir</button>
+        </div>
+        <p class="nota2" id="capoTxt"></p>
+      </div>
+      <div class="fila">
+        <span class="rotulo" id="rCif">Cómo se escriben los acordes</span>
+        <div class="grupo" role="group" aria-labelledby="rCif">
+          <button class="chip" id="cifAbc" type="button">C D E</button>
+          <button class="chip" id="cifLat" type="button">Do Re Mi</button>
+        </div>
+      </div>
+      <div class="fila">
+        <span class="rotulo">Pantalla siempre prendida</span>
+        <p class="nota2" id="luzTxt" style="margin-top:0"></p>
+      </div>
+      <div class="fila">
+        <div class="grupo">
+          <button class="chip" id="enDom" type="button"></button>
+          <button class="chip" id="error" type="button">Avisar un error</button>
+          <button class="chip" id="imprimir" type="button" hidden>Imprimir</button>
+        </div>
+      </div>
+    </details>
+    <p id="falta" class="note" hidden></p>
+    <div class="sheet" id="hoja"></div>
+  </div>
+  <div class="pie" id="pie">
+    <nav class="nav2" id="nav2" aria-label="Lista del domingo" hidden>
+      <a id="ant" href="#domingo">‹ Anterior</a>
+      <span id="sigue"></span>
+      <a id="sig" class="sig" href="#domingo">Siguiente ›</a>
+    </nav>
+    <div class="auto" id="auto" role="group" aria-label="Bajar la hoja sola">
+      <div>
+        <button id="play" type="button" aria-pressed="false" aria-label="Empezar a bajar la hoja sola"><svg class="i1" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><svg class="i2" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+        <button id="stop" type="button" aria-label="Parar la hoja"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></svg></button>
+        <button id="luz" type="button" aria-pressed="true" aria-label="Pantalla siempre prendida"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
+        <span class="rot" id="rot">Bajar sola</span>
+      </div>
+      <div>
+        <button id="lento" type="button" aria-label="Bajar más lento">−</button>
+        <div class="vel"><output id="vel" aria-live="polite" aria-label="Velocidad"></output>velocidad</div>
+        <button id="rapido" type="button" aria-label="Bajar más rápido">+</button>
+      </div>
+    </div>
+  </div>
+  <video id="vela" class="vela" playsinline loop preload="auto" aria-hidden="true" tabindex="-1"></video>
+</article>
+
+<!-- ============ Texto para copiar, aviso corto y hojas para imprimir ============ -->
+<style>
+.panel{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;background:rgb(0 0 0/.5)}
+.caja{width:100%;max-width:34rem;max-height:94vh;overflow:auto;padding:1.1rem 1rem 1.3rem;border-radius:1rem 1rem 0 0;background:var(--surface)}
+.caja h2{margin:0;font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.05;text-transform:uppercase}
+.caja p{margin:.4rem 0 0;color:var(--muted);font-size:.95rem}
+.caja textarea{display:block;width:100%;min-height:11.5rem;margin:.8rem 0 0;padding:.7rem;border:1.5px solid var(--line);border-radius:.6rem;background:var(--bg);font-size:.95rem;line-height:1.35;resize:vertical}
+.caja p:last-child{min-height:1.3em;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:1.2rem;z-index:9;transform:translateX(-50%);display:flex;align-items:center;gap:.8rem;width:max-content;max-width:calc(100% - 1.5rem);padding:.6rem .95rem;border-radius:.7rem;background:var(--ink);color:var(--bg);font-size:.95rem;line-height:1.25;box-shadow:0 4px 18px rgb(0 0 0/.3)}
+.toast button{flex:none;min-height:2.2rem;border:0;background:transparent;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+body.tocando .toast{bottom:5.2rem}
+body.tocando.alta .toast{bottom:9.1rem}
+@media (min-width:48rem){body.tocando.alta .toast{bottom:5.6rem}}
+#impr{display:none}
+@media print{
+  :root{--bg:#fff;--surface:#fff;--ink:#000;--muted:#333;--line:#999;--accent:#0B2E8A;color-scheme:light}
+  body{font-size:12pt}
+  .bar,.pie,.opc,.toast,.panel,.vela,.tabs,.find,.estado button{display:none!important}
+  #cancion{display:block;min-height:0}
+  .song{max-width:none;padding:0}
+  .sheet{columns:1;font-size:15pt;--fs:1}
+  .pag .estado{font-size:13pt;font-weight:700;color:#000}
+  body.imp>*:not(#impr){display:none!important}
+  body.imp #impr{display:block}
+  .pag{break-after:page}
+  .pag:last-child{break-after:auto}
+}
+</style>
+<div id="panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="panelTit" hidden>
+  <div class="caja">
+    <h2 id="panelTit"></h2>
+    <p id="panelAyuda"></p>
+    <textarea id="panelTxt" aria-labelledby="panelTit"></textarea>
+    <div class="acc">
+      <button class="btn lleno" id="panelCopiar" type="button">Copiar</button>
+      <a class="btn" id="panelWa" href="https://wa.me/" target="_blank" rel="noopener">Abrir WhatsApp</a>
+      <button class="btn" id="panelCerrar" type="button">Cerrar</button>
+    </div>
+    <p id="panelMsg" aria-live="polite"></p>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden><span></span><button type="button" hidden></button></div>
+<div id="impr"></div>
+
+<script>
+// ---------- Copia web: clave del enlace, datos cifrados y guardado en el teléfono ----------
+(() => {
+  const PARTES = 3, GUARDA = 'cancionero:clave';
+  let k = null;
+  const m = location.hash.slice(1).match(/^clave-([A-Za-z0-9_-]{16,})(?:\.(.*))?$/);
+  if (m) {                                         // la clave llega en el enlace y queda en este aparato; se saca de la dirección
+    k = m[1]; try { localStorage.setItem(GUARDA, k); } catch (e) {}
+    history.replaceState(null, '', location.pathname + location.search + (m[2] ? '#' + m[2] : ''));
+  } else { try { k = localStorage.getItem(GUARDA); } catch (e) {} }
+  const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const aviso = (txt) => Object.assign(new Error(txt), { aviso: txt });
+  async function canciones() {
+    if (!k) throw aviso('Para abrir el cancionero, entrá desde el enlace que te pasaron en el grupo.');
+    const trozos = await Promise.all(Array.from({ length: PARTES }, (_, i) => fetch('c' + (i + 1) + '.txt').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })));
+    const todo = bytes(trozos.join('').trim());
+    let claro;
+    try {
+      const llave = await crypto.subtle.importKey('raw', bytes(k), 'AES-GCM', false, ['decrypt']);
+      claro = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: todo.slice(0, 12) }, llave, todo.slice(12));
+    } catch (e) { throw aviso('Ese enlace ya no abre el cancionero. Pedí el enlace nuevo en el grupo.'); }
+    return JSON.parse(new TextDecoder().decode(claro));
+  }
+  // El service worker guarda todo en el teléfono: después abre sin internet
+  const guardado = 'serviceWorker' in navigator
+    ? navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {} return true; }).catch(() => false)
+    : Promise.resolve(false);
+  function estado(el) {
+    el.hidden = false; el.textContent = 'Guardando el cancionero en este teléfono…';
+    guardado.then(ok => { el.textContent = ok ? '✓ Guardado en este teléfono: funciona sin internet.' : 'Este navegador no deja guardarlo: acá vas a necesitar internet.'; });
+  }
+  window.cancioneroWeb = { canciones, estado, enlaceLista: cod => location.origin + location.pathname + '#clave-' + k + '.lista-' + cod };
+})();
+</script>
+<script src="app.js"></script>
+</body>
+</html>
